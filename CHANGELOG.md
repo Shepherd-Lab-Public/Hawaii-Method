@@ -2,6 +2,12 @@
 
 Newest first. Each heading is a git tag.
 
+## 2026-12-20
+
+- Sister households: setup (Node 1) asks whether the owner already runs a household that resembles the new project. If unsure, the agent reads the goals and ownership of the households it can see and suggests the closest one or two; the owner chooses. Node 6 proposes houses from the sister first, saying which come from it and which are new, before falling back to the examples in section 0.
+- Borrowed until confirmed: only structure carries over (houses, responsibilities, role-file wording, style rules, review gate, layout), never content, data, decisions, dates, or people, and only the sister's structural files are read, never its logs, notes, or products. Each borrowed item is listed in HOUSEHOLD.md under the sister's name and marked `borrowed`; at sync the Head House asks the owner to mark each `confirmed` or `dropped`. The sister's repository is read, never written. Data rules are never carried over, the fewest-houses rule still applies, and in an existing repository its own conventions take precedence over the sister's. New subsection in section 5; Node 10, the sync routine (section 14), section 15.2, and the checklist (section 21) match.
+- The borrowed-until-confirmed rule adapts the transient "Ghost Node" seeding in Sagnelli et al., *Mach. Learn.: Sci. Technol.* 7, 055009 (2026), doi:10.1088/2632-2153/ae9fb7, where priors from similar past campaigns guide a new one but are never saved into its record.
+
 ## 2026-11-21b
 
 - VS Code first: the recommended setup is every house in Claude Code inside VS Code. New "What you need" list at the top of the guide: Claude Pro or higher (the free plan does not include Claude Code), a GitHub account, VS Code, Git, the Claude Code, LaTeX Workshop, and PDF extensions, and Gmail, Google Calendar, and Google Drive connectors turned on at claude.ai, which Claude Code picks up from the same account.

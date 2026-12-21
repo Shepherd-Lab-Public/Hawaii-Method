@@ -8,7 +8,7 @@ Copyright © 2026 John A. Shepherd and Sven Prevrhal. Licensed under [CC BY 4.0]
 
 **No warranty.** The Hawaii Method is provided as is, without warranty of any kind, and you use it at your own risk. It is general guidance, not legal, medical, compliance, or security advice. You are responsible for your project, for what your AI agents do, for reviewing their work, and for following the laws, institutional rules, and AI service terms that apply to you. To the fullest extent the law allows, the authors and contributors are not liable for any loss or harm arising from your use of the method. See section 5 of the [license](https://github.com/Shepherd-Lab-Public/Hawaii-Method/blob/main/LICENSE) for the full disclaimer.
 
-Version 2026-11-21b. Changes from 2026-11-21: VS Code with Claude Code is the recommended setup, with a list of what you need; a lesson from a beginner; setup and the weekly sync check that the guide is the latest version.
+Version 2026-12-20. Changes from 2026-11-21b: setup can start from a sister household, a similar household the owner already runs; what is carried over stays marked borrowed until the owner confirms or drops it.
 
 Throughout this guide, **the owner** means you: the person the agents work for, who makes the final decisions.
 
@@ -79,6 +79,7 @@ Ask:
 1. "What is the project?" (a book, a website, research or code, an event, a grant, something else)
 2. "Where does the work live today?" (nowhere yet, files on your computer, Google Docs or Word, a website service, already on GitHub)
 3. "Roughly how long will it run, and will anyone else work on it with you?"
+4. "Do you already run a household that resembles this project?" If they name one, note it. If they are not sure, and they have other households on GitHub, offer to look: list the repositories you can read in their account and organizations, read the first sections of each one's `staff/lead/HOUSEHOLD.md` (goals and ownership), and suggest the closest one or two, with one line each on why. The person chooses, or says none fits. This is the sister household (Part B section 5); read it in Node 6.
 
 Record the answers; they drive Nodes 3, 5, 6, 7, and 8.
 
@@ -157,7 +158,7 @@ Decide together, using Node 1 and Part B section 6:
 - **Seed** (one house): one kind of work, one person, and the project fits comfortably in a chat or two. Most new projects start here.
 - **Full household** (several houses): several distinct kinds of work, other people involved, or a long horizon of months.
 
-For a full household, look at what is already in the repository, then propose houses that fit how the work is organized, including any advisors (Part B section 7). Propose the fewest houses that will do; more can be added when a distinct kind of work appears (Part B section 6). Use Part B section 0 for writing and website examples. Ask the person to confirm or adjust the list.
+For a full household, look at what is already in the repository, then propose houses that fit how the work is organized, including any advisors (Part B section 7). Propose the fewest houses that will do; more can be added when a distinct kind of work appears (Part B section 6). If Node 1 named a sister household, read its structure (Part B section 5, "Starting from a sister household") and propose from it first, saying for each house whether it comes from the sister or is new. Take only the sister's houses that this project needs; the fewest-houses rule still applies. For an existing repository, the ways of working the person chose to keep in Node 5 take precedence over the sister's. Otherwise use Part B section 0 for writing and website examples. Ask the person to confirm or adjust the list.
 
 Done when the shape is agreed: trial, seed, or a named list of houses with what each owns.
 
@@ -191,7 +192,7 @@ Summarize the plan in a few lines and ask for the go-ahead. For an existing repo
 - **Seed:** create the files in Part B section 6 ("Seed layout").
 - **Full household:** create the files in Part B sections 8 and 15 (layout and templates): CLAUDE.md, the Head House's folder `staff/lead/` with HOUSEHOLD.md, STATE.md, PRODUCTS.md, DIRECTIVES.md, roles, and TEAM.md if needed, plus one folder per house under `staff/`.
 
-Fill HOUSEHOLD.md with the goals, dates, and style rules gathered so far, and the version of this guide from Node 1. Commit and push. If you cannot push, give the person the files and walk them through "Add file," then "Upload files."
+Fill HOUSEHOLD.md with the goals, dates, and style rules gathered so far, and the version of this guide from Node 1. If the household started from a sister household, name it in HOUSEHOLD.md and list what was borrowed, each item marked `borrowed` (section 15.2). Commit and push. If you cannot push, give the person the files and walk them through "Add file," then "Upload files."
 
 For a control repository, add a short CLAUDE.md to each product repository that points to the control repository and names the house that owns it, through that repository's normal review workflow. Nothing else of the household goes there.
 
@@ -408,6 +409,18 @@ Answer these before creating anything.
 3. **What is the final product, and in what format?** Decide where finished output lives and who assembles it. Working memory is always markdown; the product may be LaTeX, a website, a spreadsheet, or documents.
 4. **Does it need advisors?** If builders implement models, code, or claims that someone else should judge, plan advisor houses and a review gate (section 7).
 5. **Who are the humans?** Note which roles have a real person behind them and whether those people will have GitHub access.
+
+### Starting from a sister household
+
+A new project often resembles one the owner already runs: a second grant like the first, a new conference in the same series, a new codebase modeled on an old one. That household, the sister household, is a better starting point than the generic examples in section 0. Setup asks for one (Node 1) and proposes the houses from it (Node 6).
+
+- **Who chooses.** The owner names the sister, or the agent suggests the closest one or two from the households it can read and the owner chooses. A poor match seeds poor structure, so the agent never picks on its own.
+- **What to read.** Only the structure: the README, CLAUDE.md, the first sections of `staff/lead/HOUSEHOLD.md` (goals, style rules, ownership, review gate), the role files, and the folder layout. Not its logs, notes, directives, decision log, or products. Those hold the sister's own work and may hold sensitive material.
+- **What to carry over.** Houses and their responsibilities, role-file wording, style rules, the review gate, and the layout, and only as much as the new project needs. Never content, data, decisions, dates, or people. Data rules are not carried over either: they belong to each project, and setup asks for them fresh (Node 9). In an existing repository, its own conventions come first (section 9).
+- **Borrowed until confirmed.** Everything carried over is listed in the new HOUSEHOLD.md under the sister's name and marked `borrowed`. The new household keeps what its own work bears out and drops the rest. At sync (in a seed, at the first session each week), the Head House asks the owner about any item still marked `borrowed`; each becomes `confirmed` (the new household's own from then on) or `dropped`. Once nothing is left marked `borrowed`, the list stays as a record of where the structure came from.
+- **The sister is read, never written.** The new household changes nothing in the sister's repository. What it learns stays in its own files.
+
+The aim is a fast start that does not blur the record: anyone reading the new household can tell what it learned for itself from what it inherited.
 
 ## 6. Start small: the seed household
 
@@ -713,7 +726,8 @@ Nothing in the method is specific to Claude. It needs three things: a model that
 6. Route requests; review self-proposed directives.
 7. Flag anything waiting on a person for more than 7 days.
 8. Once a week, check for a newer version of the method (section 19).
-9. Log decisions.
+9. If HOUSEHOLD.md lists items borrowed from a sister household, ask the owner to confirm or drop any still marked `borrowed` (section 5).
+10. Log decisions.
 
 **End of day:**
 1. Say "checkpoint" in every house you opened today. Send them all at once; each house writes only its own folder, so they push cleanly in parallel. Houses you did not open have nothing to save.
@@ -779,6 +793,7 @@ in staff/lead/HOUSEHOLD.md.
 ### 15.2 HOUSEHOLD.md sections
 
 1. **Goals and key dates**, and the version of the Hawaii Method the household follows (for example, "Hawaii Method 2026-11-21")
+   - **Sister household** (if setup started from one): its repository, and each item borrowed from it (a house, a style rule, the review gate) marked `borrowed`, `confirmed`, or `dropped`, with the date it changed (section 5)
 2. **Style rules for all agents**: the owner's voice, spelling, punctuation, and words to avoid
    - **Working language**: the language and variant agents write and talk in, if not English (`languages.md`)
    - **Data rules**: what sensitive material the project touches, where each kind lives, and what the AI service may see (section 17)
@@ -1084,6 +1099,7 @@ For a project with PHI, human-subject data, or other regulated data, add a compl
 - [ ] Trial only: start tagged, additive changes only, review date in HOUSEHOLD.md
 - [ ] Existing repository: adoption checklist (section 9) followed
 - [ ] Shape decided: seed or full household, standalone or control repository, roles, product format, humans
+- [ ] Sister household (if any): chosen by the owner, named in HOUSEHOLD.md, borrowed items listed and marked `borrowed`
 - [ ] Tools set up (Node 4): Claude Pro or higher, VS Code, Git, the Claude Code, LaTeX Workshop, and PDF extensions, Claude Code signed in
 - [ ] Repository created and cloned in VS Code, with GitHub signed in (app chats: Claude GitHub App has access)
 - [ ] Folders and templates scaffolded
