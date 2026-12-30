@@ -736,6 +736,15 @@ Nothing in the method is specific to Claude. It needs three things: a model that
 
 The Head House never checkpoints or commits for another house: it does not know what that house did, and it would sweep that house's unfinished work into its own commit.
 
+**Questions for the owner:** a house that needs a decision asks in a numbered list, with lettered options and its recommendation first:
+
+> 1. Which venue for the dinner? a) the harbour restaurant (recommended: in budget, walking distance), b) the hotel ballroom.
+> 2. Send the sponsor reminder now or after Friday's call? a) now, b) after the call.
+
+The owner can then answer in one line, such as "1a, 2b". Unnumbered questions buried in a report get missed or answered only in part.
+
+**What runs on its own, and what waits for the owner:** write the list into HOUSEHOLD.md, so no house has to guess. For example: a house may finish and commit its own directive, update its STATE.md, and draft anything; it waits for the owner before anything is sent, signed, paid, published, or deleted, and before a change to a shared rule. The Head House repeats the waiting items at every sync (section 18).
+
 **Where to talk:** decide in the Head House chat; do deep work in staff house chats. Long technical work in the Head House chat fills its context with detail, which is the overload this design avoids.
 
 ## 15. Templates
@@ -1042,6 +1051,7 @@ For a project with PHI, human-subject data, or other regulated data, add a compl
 - **TEAM.md** names the human behind each role and how they connect.
 - **Agents never contact people.** They draft; the owner sends.
 - **Tracking:** `[human: Name]` tags on tasks, a `Human:` line on directives, a "Waiting on people" list in STATE.md, and the Head House flags anything older than 7 days at sync.
+- **The human gate:** HOUSEHOLD.md lists what a house may do on its own and what waits for the owner (section 14). Anything on the waiting side goes to the owner as a numbered question with lettered options, never as an action already taken.
 - **Counterparts with GitHub access** need only the setup in "What you need" (or, for an app chat, a Claude account with the GitHub connector) and one opening line naming their role and themselves. The repository carries the rules.
 - **Limiting a counterpart to their role** takes GitHub, since instructions alone are not enforcement:
   - Any plan: a ruleset on `main` requiring pull requests, with the owner as the only bypass; a role map of GitHub usernames; a GitHub Action that fails a pull request touching folders outside the author's role; CODEOWNERS for the Head House folder.
