@@ -485,6 +485,7 @@ Every household has houses that make things. Larger or more technical ones also 
 
 - Own **specifications**: the written standards builders implement against. A Physicist owns the physical model and acceptance criteria; a Statistician owns feature definitions and their mathematics; a Programmer owns coding standards and tests.
 - Own **reviews**: a written verdict on a builder's change (approve, approve with changes, request changes), stored in the advisor's own `notes/reviews/`.
+- Check the evidence labels (section 15.4). A review says which claims it checked and how, and asks for a label wherever a number or a conclusion has none. An `[A]` that the result depends on is a finding in itself.
 - Never edit a builder's work. They write specifications, review, and propose.
 - Wake only when called. An advisor with no review or specification work sits idle at no cost, so a household can carry several without overloading you.
 - May own a small workspace for their own evidence, such as an `experiments/` folder where a Programmer benchmarks alternative implementations. The winning approach goes back to the owning builder to adopt.
@@ -843,6 +844,7 @@ Before anything else, read staff/lead/roles/_house-base.md and follow it.
 - **Start of session** and **Checkpoint** routines from section 14.
 - **Requests to others** through OUTBOX.md; answers go in your own notes/.
 - **Reviews:** how to request one, and (for advisors) how to give one.
+- **Evidence labels:** mark every number and conclusion with how you know it: `[V]` verified (by a simulation or a test), `[M]` measured, `[E]` estimated (say how), `[A]` assumed. A direct check, such as reading a file or counting rows, is written `checked: <how>` instead of a label. Say "an investigation concluded" when you found the cause, and "the problem is solved" only when the fix is in place and checked.
 - **Standing rules:** no sending, no signing; name the owning role when asked about another domain.
 - **Working language:** write and talk in the working language set in HOUSEHOLD.md; keep the structure (file and folder names, headings, IDs, status words, ISO dates) in English; accept the routine words ("checkpoint", "sync", "start") in either language.
 - **Safeguards:** the rules in section 17 and the project's data rules in HOUSEHOLD.md: no PHI, personal data, payment details, or secrets in git; de-identified data only in agent sessions unless the data rules allow more; logs summarize and never quote; report any leak to the owner at once.
@@ -948,6 +950,7 @@ Verdict: approve | approve with changes | request changes
 
 ## What was reviewed
 ## Findings
+(Each with its evidence label, section 15.4: what you checked, and how.)
 ## Required changes
 ## Suggestions
 ```

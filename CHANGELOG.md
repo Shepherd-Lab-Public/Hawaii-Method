@@ -2,6 +2,10 @@
 
 Newest first. Each heading is a git tag.
 
+## Unreleased
+
+- Evidence labels: every number and conclusion says how it is known (verified, measured, estimated, assumed, or a direct check), and "an investigation concluded" is kept apart from "the problem is solved". Added to the base rules (section 15.4), the advisors (section 7) and the review note (section 15.11), because reviews kept asking the same question: how do you know?
+
 ## 2026-12-20
 
 - Sister households: setup (Node 1) asks whether the owner already runs a household that resembles the new project. If unsure, the agent reads the goals and ownership of the households it can see and suggests the closest one or two; the owner chooses. Node 6 proposes houses from the sister first, saying which come from it and which are new, before falling back to the examples in section 0.
