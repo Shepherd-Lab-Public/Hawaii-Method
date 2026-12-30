@@ -2,6 +2,10 @@
 
 Newest first. Each heading is a git tag.
 
+## Unreleased
+
+- Lessons learned (section 20): state files grow unless a tool stops them; a saved script is a running script. Both from a medical hardware project, 2026-10 and 2026-11.
+
 ## 2026-12-20
 
 - Sister households: setup (Node 1) asks whether the owner already runs a household that resembles the new project. If unsure, the agent reads the goals and ownership of the households it can see and suggests the closest one or two; the owner chooses. Node 6 proposes houses from the sister first, saying which come from it and which are new, before falling back to the examples in section 0.
