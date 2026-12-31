@@ -2,6 +2,10 @@
 
 Newest first. Each heading is a git tag.
 
+## 2026-12-30
+
+- Visitors: a person or agent the owner has not opened as a house leaves a request in `VISITORS.md` and changes nothing else. The Head House reads it at the start of every session and at sync, and assigns the work. New subsection in section 8, templates for `VISITORS.md` and `AGENTS.md` (15.14), and a visitor rule at the top of the CLAUDE.md template (15.1). The words list, Node 10, sections 4, 6, 14, and 21, and a new lesson in section 20 match.
+
 ## 2026-12-20
 
 - Sister households: setup (Node 1) asks whether the owner already runs a household that resembles the new project. If unsure, the agent reads the goals and ownership of the households it can see and suggests the closest one or two; the owner chooses. Node 6 proposes houses from the sister first, saying which come from it and which are new, before falling back to the examples in section 0.

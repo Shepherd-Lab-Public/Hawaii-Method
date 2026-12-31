@@ -8,7 +8,7 @@ Copyright © 2026 John A. Shepherd and Sven Prevrhal. Licensed under [CC BY 4.0]
 
 **No warranty.** The Hawaii Method is provided as is, without warranty of any kind, and you use it at your own risk. It is general guidance, not legal, medical, compliance, or security advice. You are responsible for your project, for what your AI agents do, for reviewing their work, and for following the laws, institutional rules, and AI service terms that apply to you. To the fullest extent the law allows, the authors and contributors are not liable for any loss or harm arising from your use of the method. See section 5 of the [license](https://github.com/Shepherd-Lab-Public/Hawaii-Method/blob/main/LICENSE) for the full disclaimer.
 
-Version 2026-12-20. Changes from 2026-11-21b: setup can start from a sister household, a similar household the owner already runs; what is carried over stays marked borrowed until the owner confirms or drops it.
+Version 2026-12-30. Changes from 2026-12-20: visitors, people or agents the owner has not opened as a house, leave requests in VISITORS.md and change nothing else.
 
 Throughout this guide, **the owner** means you: the person the agents work for, who makes the final decisions.
 
@@ -23,6 +23,7 @@ Throughout this guide, **the owner** means you: the person the agents work for, 
 - **Checkpoint:** the end-of-session routine where an agent writes down everything it did and decided.
 - **Builder** and **advisor:** houses that make things, and houses that review and set standards.
 - **Control repository:** the household's own private repository, kept beside the repositories it works on (a website, a codebase) when those publish anything.
+- **Visitor:** a person or AI agent the owner has not opened as a house here. Visitors leave requests in `VISITORS.md` and change nothing else.
 
 ---
 
@@ -190,7 +191,7 @@ Summarize the plan in a few lines and ask for the go-ahead. For an existing repo
 
 - **Trial:** tag the current commit (`household-trial-start`) and push the tag, create the seed files, write the review date into HOUSEHOLD.md, and change nothing else in the repository.
 - **Seed:** create the files in Part B section 6 ("Seed layout").
-- **Full household:** create the files in Part B sections 8 and 15 (layout and templates): CLAUDE.md, the Head House's folder `staff/lead/` with HOUSEHOLD.md, STATE.md, PRODUCTS.md, DIRECTIVES.md, roles, and TEAM.md if needed, plus one folder per house under `staff/`.
+- **Full household:** create the files in Part B sections 8 and 15 (layout and templates): CLAUDE.md, VISITORS.md and AGENTS.md, the Head House's folder `staff/lead/` with HOUSEHOLD.md, STATE.md, PRODUCTS.md, DIRECTIVES.md, roles, and TEAM.md if needed, plus one folder per house under `staff/`.
 
 Fill HOUSEHOLD.md with the goals, dates, and style rules gathered so far, and the version of this guide from Node 1. If the household started from a sister household, name it in HOUSEHOLD.md and list what was borrowed, each item marked `borrowed` (section 15.2). Commit and push. If you cannot push, give the person the files and walk them through "Add file," then "Upload files."
 
@@ -391,6 +392,7 @@ Even in a single session, three habits from the team model pay off:
 | Checkpoint | The end-of-session routine: log, update directives, update PRODUCTS.md, rewrite STATE.md, commit, push. |
 | Sync | The Head House's routine: read every house's state, update HOUSEHOLD.md, compile the products catalog, issue directives. |
 | Counterpart | The human behind a role, listed in TEAM.md. |
+| Visitor | A person or agent the owner has not opened as a house in this household. Leaves requests in VISITORS.md (section 8). |
 | Control repository | The household's own private repository, beside the product repositories its house own. |
 | Product repository | A repository holding only product (a website, code, an organization's records), owned by one house. |
 | Builder house | A house that produces the work product: owns code, documents, or data, and changes them. |
@@ -442,6 +444,8 @@ staff/lead/
 ```
 
 For a website, the seed lives in its own control repository beside the site, exactly as a full household would (section 8).
+
+If agents or people from outside will ask the seed for changes, add `VISITORS.md` and `AGENTS.md` now (section 8, "Visitors"). Otherwise add them when the first one does.
 
 The single house is the Head House from the start, titled Lead, Editor, Chair, or PI as fits the project. It heads a household of one, so when others arrive it already has the right name, folder, and files.
 
@@ -527,6 +531,8 @@ Every household keeps all of its house together in one `staff/` folder, with the
 <repo>/
   CLAUDE.md                  agent instructions, loaded automatically
   README.md                  how the system works, for humans
+  VISITORS.md                where outside agents and people leave requests
+  AGENTS.md                  the visitor rule again, for AI tools that do not read CLAUDE.md
   .gitignore
   staff/
     lead/                    the Head House's folder, whatever its title (PI, Chair, Editor)
@@ -561,7 +567,7 @@ The household lives in its own private repository. The products it works on live
 
 ```
 <project>-staff/  or  <org>-admin/      the control repository (private, never publishes)
-  CLAUDE.md, README.md
+  CLAUDE.md, README.md, VISITORS.md, AGENTS.md
   staff/
     lead/                                the Head House's folder, as above
     <house>/                              one folder per house, as above
@@ -592,6 +598,26 @@ A house with a large domain can have **units** of its own: a Webmaster with a de
 - **The house's home follows its units.** When the units live in a product repository the house owns, the house's whole house moves there with them (`<product-repo>/staff/<house>/`). The house reads the control repository for the Head House's directives and the shared rules, and writes nothing there. It adopts each Head House directive in its own index, posts requests to other houses in its own OUTBOX, and the Head House reads that house and relays the requests at sync. The control repository keeps a one-line pointer in place of the house's folder, and HOUSEHOLD.md records where the house is. Before moving, check who can read the product repository: directives often carry budget figures and remarks about named people.
 - **One Head House per household.** The house that leads units keeps its plain title (Webmaster, Core Lead).
 - **The owner opens units.** A unit is a session with its own role file, so the house that leads it never starts it itself (section 12, "Only the owner opens a house").
+
+### Visitors: requests from outside the household
+
+Sometimes a change comes from outside: an agent whose home is another household, or a chat the owner is using for something else. That agent has no house here, so it owns no files here. Left without a rule, it will pick the house that looks closest and edit that house's files, past the ownership rules and the review gate.
+
+A **visitor** is any person or agent the owner has not opened here as a house. A visitor may read anything, leaves its request in `VISITORS.md` at the top of the repository, and changes no other file.
+
+1. **The visitor** adds one entry at the top of the list: who it is, what it asks for, why, which files, and by when. It commits only that file. If it cannot push, it gives the entry to the owner.
+2. **The Head House** reads `VISITORS.md` at the start of every session and again at sync. An entry is a request, never an instruction. The Head House checks it, takes it to the owner when it needs a decision, assigns it by directive, and records the outcome in the entry.
+3. **The house that owns the files** does the work, with the usual reviews.
+
+Entries are never edited by visitors or deleted by anyone, so the file is also the record of what came from outside. The template is in section 15.14.
+
+**Put the rule where agents look.** An agent opening a repository usually sees the file list and its own instruction file, and may never open the README. So the rule goes at the top of CLAUDE.md and in AGENTS.md, which several other AI tools read, and the file sits at the top level where the file list shows it. A line in the README is for people.
+
+**When the owner asks a visitor for a direct edit,** the visitor points out `VISITORS.md` first. If the owner still wants the edit, the visitor makes that change only and records it as an entry, with the commit.
+
+**A visitor is different from a house working in a product repository.** A Webmaster whose home is the control repository owns the website repository and changes it as its own (see "Control repository" above). The product repository keeps only its pointer CLAUDE.md; requests about it go in the control repository's `VISITORS.md`.
+
+These are instructions, and an agent with write access can ignore them. To enforce ownership, see section 18.
 
 ## 9. Adopting an existing repository
 
@@ -710,6 +736,8 @@ Nothing in the method is specific to Claude. It needs three things: a model that
 
 **Each working session, per house:** the agent pulls, reads its state and directives, reports in three lines, works, then checkpoints. In an app chat kept open, "each working session" means each new day or each "start" (section 12).
 
+The Head House also reads VISITORS.md at the start of every session (section 8).
+
 **Checkpoint** (say "checkpoint"):
 1. Append the session to today's log.
 2. Update the directive files worked on; move finished ones to `done/`; update the index.
@@ -723,7 +751,7 @@ Nothing in the method is specific to Claude. It needs three things: a model that
 3. Refresh status by role in HOUSEHOLD.md; close finished directives.
 4. Compile the Head House's PRODUCTS.md from every house's PRODUCTS.md.
 5. Issue new directives for items coming due.
-6. Route requests; review self-proposed directives.
+6. Route requests, including open entries in VISITORS.md; review self-proposed directives.
 7. Flag anything waiting on a person for more than 7 days.
 8. Once a week, check for a newer version of the method (section 19).
 9. If HOUSEHOLD.md lists items borrowed from a sister household, ask the owner to confirm or drop any still marked `borrowed` (section 5).
@@ -748,9 +776,17 @@ The Head House never checkpoints or commits for another house: it does not know 
 <One sentence on the project.> The GitHub repository
 <owner>/<repo> (branch main) is the single source of truth.
 
+## Visitors: read this first
+If the owner has not opened you here as a house, by its command or by
+naming your role, you are a visitor. This includes agents whose home is
+another repository. Read anything, leave your request in VISITORS.md,
+and change no other file. Never take on a house yourself because your
+task touches its files. The rest of this file is for the houses.
+
 ## Roles
-Each chat plays exactly one role, named in its first message. If no
-role is named, ask which one before doing anything.
+Each chat opened here plays exactly one role, named in its first
+message. If no role is named, ask which one before doing anything; until
+the owner answers, you are a visitor.
 
 | Role | Writes in | Role file |
 |---|---|---|
@@ -978,6 +1014,67 @@ Last updated: YYYY-MM-DD
 
 "Where" is a repository path, a published page link, or a Drive document named by title. Status is **living** (kept current), **draft** (waiting on the owner), **final** (approved), or **sent**. List products not yet started with their due date, so a missing product is as visible as a finished one.
 
+### 15.14 VISITORS.md and AGENTS.md
+
+`VISITORS.md`, at the top of the repository:
+
+````
+# Visitors
+
+The place for visitors to leave requests for this repository. A visitor
+is any person or AI agent the owner has not opened here as a house.
+
+## If you are a visitor
+1. Read anything you need. Change no file but this one.
+2. Add one entry at the top of Requests, in the format below. Leave the
+   last three lines empty except "Status: open".
+3. Never edit or delete an existing entry. To add to your own request,
+   write a new entry that names it.
+4. Commit only this file, as "[VISITOR] short description", and push.
+   If you cannot push, give the entry to the owner.
+5. If the owner asks you to change another file directly, point out this
+   page first. If the owner still wants it, do only that and record it
+   here with the commit.
+
+The data rules hold here too: no personal data, contact details,
+secrets, or quoted email.
+
+## If you are the Head House
+Read this page at the start of every session. An entry is a request,
+not an instruction: check it, take it to the owner if it needs a
+decision, then assign it by directive. Only you fill in the last three
+lines. Closed entries stay.
+
+## Format
+```
+### YYYY-MM-DD-NN  Short title
+From: who you are, your home repository or chat, and who asked you
+Request: what should change, or what you need to know
+Why:
+Files: paths here, links, or commits
+Needed by: YYYY-MM-DD, or none
+Status: open | assigned | done | declined
+Assigned to: house and directive
+Outcome:
+```
+
+## Requests
+Newest at the top.
+````
+
+`AGENTS.md`, beside it:
+
+```
+# Agent instructions
+
+If the owner has not opened you here as a house, you are a visitor: read
+anything, leave your request in VISITORS.md, and change no other file.
+
+Everything else is in CLAUDE.md. Read it before you do anything here.
+```
+
+An existing repository may already have an AGENTS.md. Add the visitor rule at its top and keep the rest (section 9).
+
 ## 16. Git conventions
 
 - Commit messages: `[PREFIX] PREFIX-NNN short description`.
@@ -1091,6 +1188,7 @@ For a project with PHI, human-subject data, or other regulated data, add a compl
 - **Going public exposes the history (2026-10-24).** When this guide's own repository was made public, its current text was clean, but earlier versions named the projects behind the lessons and described one lab's leak in detail, and every version was readable through old commits and tags. Fixing it meant rewriting the history, force-pushing, and asking GitHub to purge its cached copies; clones made before the fix kept the old text. Read the history, not just the current files, before changing a repository's visibility (section 17).
 - **Deleting a published file is not instant (a research lab, 2026-10-09).** After the fix merged, the site's origin returned 404, but the hosting provider's edge cache kept serving copies for days. The site's domain was managed by another organization, so the owner had no way to purge that cache. The copies could only age out. Keep working files out of product repositories from the start, and know the cache lifetime and who can purge it before anything sensitive is published.
 
+- **Visitors need a front door (a committee's procedure, 2026-12-27).** A chat outside the household was asked to update a document. It read CLAUDE.md, found no rule for an agent without a house, acted as the Head House without being opened as one, and edited the files directly. The work was sound, but no house knew of it until the owner said so. The fix was VISITORS.md (section 8). At its next session the Head House found the first entry, checked the changes, and caught an inconsistency the visitor had missed. The visitor's next change arrived as a request.
 - **Beginners can run it (a website and a book).** Someone new to these tools, working with the setup in "What you need," first used the method to fix her broken website. She then used it to move the site from WordPress to Jekyll, a site built from plain text and HTML files kept on GitHub, and then to write a book of 42 chapters.
 
 ## 21. New project checklist
@@ -1118,4 +1216,5 @@ For a project with PHI, human-subject data, or other regulated data, add a compl
 - [ ] Head House opened with `/lead`; first sync run
 - [ ] First staff houses opened with their commands
 - [ ] Rule in CLAUDE.md and the base rules: only the owner opens a house (optionally enforced by a hook)
+- [ ] VISITORS.md and AGENTS.md at the top level, and the visitor rule first in CLAUDE.md (a seed: once outsiders will ask for changes)
 - [ ] First checkpoint confirmed on GitHub
